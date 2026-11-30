@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Undangan Pernikahan Jovian & Desy</title>
+    <title>Undangan Pernikahan Jovian &amp; Desy</title>
     <meta name="description" content="Undangan pernikahan digital Jovian Renaldo dan Desy Linsa." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +26,7 @@
   --line: rgba(216, 174, 100, 0.38);
   --shadow: 0 24px 70px rgba(68, 22, 18, 0.22);
 }
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -54,7 +54,7 @@ section { position: relative; padding: clamp(72px, 10vw, 120px) clamp(18px, 4vw,
 .hero { min-height: 96vh; display: grid; place-items: end center; isolation: isolate; padding-bottom: clamp(56px, 9vw, 100px); }
 .hero-media, .hero-shade { position: absolute; inset: 0; }
 .hero-media { z-index: -3; background: linear-gradient(135deg, #6c1217, #fff0d5); }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.16) saturate(0.92) contrast(1.03); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: sepia(0.16) saturate(0.92) contrast(1.03); }
 .hero-shade {
   z-index: -2;
   background:
@@ -126,10 +126,28 @@ h3 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
 .countdown strong { display: block; color: var(--imperial); font-family: "Cinzel", serif; font-size: clamp(1.8rem, 5vw, 3rem); }
 .countdown span { color: var(--muted); font-size: 0.83rem; font-weight: 700; }
 .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; width: min(960px, 100%); margin: 0 auto; }
+
+/* ── Galeri Rasio 3:4 ── */
 .gallery-section { background: #fff7e8; }
-.gallery { display: grid; grid-template-columns: 1.15fr 0.85fr; grid-auto-rows: minmax(220px, 30vw); gap: 14px; width: min(1120px, 100%); margin: 0 auto; }
-.gallery img { width: 100%; height: 100%; border: 1px solid rgba(216, 174, 100, 0.34); border-radius: 8px; object-fit: cover; box-shadow: 0 18px 44px rgba(68, 22, 18, 0.16); }
-.gallery img:first-child { grid-row: span 2; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgba(216, 174, 100, 0.34);
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center top;
+  box-shadow: 0 18px 44px rgba(68, 22, 18, 0.16);
+}
+.gallery img:first-child { grid-row: auto; }
+
 .wish-form, .wish-list { width: min(760px, 100%); margin: 0 auto; }
 .wish-form { display: grid; gap: 12px; }
 input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 15px 16px; background: rgba(255, 248, 232, 0.88); color: var(--ink); font: inherit; outline-color: rgba(167, 25, 32, 0.35); }
@@ -182,13 +200,13 @@ textarea { resize: vertical; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 72px; height: 72px;
+  width: 84px; height: 72px;
   border-radius: 16px;
   margin-bottom: 18px;
   background: linear-gradient(135deg, #005aaa, #0070cc);
   box-shadow: 0 10px 28px rgba(0, 90, 170, 0.32);
 }
-.bank-logo svg { width: 44px; height: 44px; }
+.bank-logo svg { width: 62px; height: 32px; }
 .bank-name {
   display: block;
   color: var(--deep-gold);
@@ -296,8 +314,7 @@ textarea { resize: vertical; }
   .couple-grid, .event-grid, .gallery { grid-template-columns: 1fr; }
   .double-happiness { width: 100%; min-height: auto; }
   .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gallery { grid-auto-rows: 260px; }
-  .gallery img:first-child { grid-row: span 1; }
+  .gallery img:first-child { grid-row: auto; }
   .rsvp-section { display: grid; text-align: center; }
   .rsvp-section .primary-button { width: 100%; }
   .envelope { height: 314px; }
@@ -443,10 +460,9 @@ textarea { resize: vertical; }
         </div>
         <div class="gift-grid">
           <div class="bank-card">
-            <!-- BCA Logo (SVG inline) -->
             <div class="bank-logo" aria-hidden="true">
-              <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="6" y="34" font-family="Arial Black, sans-serif" font-size="36" font-weight="900" fill="#ffffff" letter-spacing="8">BCA</text>
+              <svg viewBox="0 0 100 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="33" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" fill="#ffffff" letter-spacing="4">BCA</text>
               </svg>
             </div>
             <span class="bank-name">Bank BCA</span>
@@ -520,28 +536,31 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 const wishesRef = ref(database, "wishes");
-const weddingDate = new Date("2027-04-24T12:00:00+07:00");
-const countdownIds = ["days", "hours", "minutes", "seconds"];
+const weddingDate = new Date("2027-04-25T11:00:00+07:00");
 const envelopeGate = document.getElementById("envelopeGate");
 const envelope = document.getElementById("envelope");
 const openEnvelope = document.getElementById("openEnvelope");
+const openInvitation = document.getElementById("openInvitation");
 const music = document.getElementById("weddingMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicState = document.getElementById("musicState");
-const songTitle = document.getElementById("songTitle");
 const wishForm = document.getElementById("wishForm");
 const wishList = document.getElementById("wishList");
 const wishToast = document.getElementById("wishToast");
 const guestNameInput = document.getElementById("guestName");
+const guestWishInput = document.getElementById("guestWish");
 const gateGuest = document.getElementById("gateGuest");
 const cardGuest = document.getElementById("cardGuest");
 const heroGuest = document.getElementById("heroGuest");
 const whatsappRsvp = document.getElementById("whatsappRsvp");
+const copyBca = document.getElementById("copyBca");
+const bcaNumber = document.getElementById("bcaNumber");
 const defaultGuestName = "Bapak/Ibu/Saudara/i";
 const personalGuestName = getPersonalGuestName();
 const envelopeCardDelay = 2000;
 const envelopeCloseDelay = 5200;
 let hasOpenedInvitation = false;
+let toastTimer;
 
 const starterWishes = [
   { name: "Keluarga Besar", message: "Semoga Jovian dan Desy selalu berbahagia, saling menguatkan, dan diberkahi dalam perjalanan baru ini." },
@@ -561,149 +580,158 @@ function updateWhatsappRsvp(guestName) {
 
 function applyPersonalGuestName() {
   const displayName = personalGuestName || defaultGuestName;
-  [gateGuest, cardGuest, heroGuest].forEach((el) => { el.textContent = displayName; });
-  if (personalGuestName) guestNameInput.value = personalGuestName;
+  gateGuest.textContent = displayName;
+  cardGuest.textContent = displayName;
+  heroGuest.textContent = displayName;
+  if (personalGuestName && guestNameInput) {
+    guestNameInput.value = personalGuestName;
+  }
   updateWhatsappRsvp(personalGuestName);
 }
 
-function updateCountdown() {
-  const diff = weddingDate.getTime() - Date.now();
-  const safeDiff = Math.max(diff, 0);
-  const days = Math.floor(safeDiff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((safeDiff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((safeDiff / (1000 * 60)) % 60);
-  const seconds = Math.floor((safeDiff / 1000) % 60);
-  [days, hours, minutes, seconds].forEach((value, index) => {
-    document.getElementById(countdownIds[index]).textContent = String(value).padStart(2, "0");
+function showToast(title, message) {
+  wishToast.innerHTML = `<strong>${escapeHtml(title)}</strong><p>${escapeHtml(message)}</p>`;
+  wishToast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => wishToast.classList.remove("show"), 3600);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
+}
+
+function playMusic() {
+  music.play().then(() => {
+    musicState.textContent = "Sedang diputar";
+  }).catch(() => {
+    musicState.textContent = "Klik untuk memutar";
   });
 }
 
-function makeFallingItem(className, parent) {
-  const item = document.createElement("span");
-  item.className = className;
-  item.style.left = `${Math.random() * 100}%`;
-  item.style.animationDuration = `${10 + Math.random() * 12}s`;
-  item.style.animationDelay = `${Math.random() * -16}s`;
-  item.style.setProperty("--drift", `${-80 + Math.random() * 160}px`);
-  item.style.opacity = `${0.38 + Math.random() * 0.54}`;
-  item.style.scale = `${0.7 + Math.random() * 1.25}`;
-  parent.appendChild(item);
-}
-
-function buildAtmosphere() {
-  const petalField = document.querySelector(".petal-field");
-  const snowField = document.querySelector(".snow-field");
-  for (let i = 0; i < 38; i += 1) makeFallingItem("petal", petalField);
-  for (let i = 0; i < 46; i += 1) makeFallingItem("snow", snowField);
-}
-
-function setMusicTitle() {
-  const fileName = decodeURIComponent((music.currentSrc || music.src).split("/").pop() || "Wedding Song");
-  songTitle.textContent = fileName.includes("pVicTfBDz") ? "Wedding Song" : fileName;
-}
-
-async function startMusic() {
-  if (!music.paused) return;
-  try {
-    await music.play();
-    musicState.textContent = "Sedang diputar";
-    musicToggle.classList.add("playing");
-  } catch {
-    musicState.textContent = "Klik sekali lagi untuk memutar";
-  }
-}
-
-async function toggleMusic() {
-  if (music.paused) { await startMusic(); }
-  else { music.pause(); musicState.textContent = "Musik dijeda"; musicToggle.classList.remove("playing"); }
-}
-
-function enterInvitation() {
+function startOpeningSequence() {
   if (hasOpenedInvitation) return;
   hasOpenedInvitation = true;
-  openEnvelope.textContent = "Membuka...";
   envelopeGate.classList.add("opening");
-  window.setTimeout(() => { openEnvelope.textContent = "Masuk ke Undangan"; }, envelopeCardDelay);
-  window.setTimeout(() => { envelopeGate.classList.add("hidden"); document.body.classList.remove("invitation-locked"); startMusic(); }, envelopeCloseDelay);
+  playMusic();
+  setTimeout(() => {
+    envelopeGate.classList.add("hidden");
+    document.body.classList.remove("invitation-locked");
+  }, envelopeCloseDelay);
 }
 
-function scrollToCouple() {
-  document.getElementById("couple").scrollIntoView({ behavior: "smooth" });
-  startMusic();
+function updateCountdown() {
+  const diff = Math.max(0, weddingDate.getTime() - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  document.getElementById("days").textContent = String(days).padStart(2, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
-function showWishToast({ name, message }) {
-  wishToast.replaceChildren();
-  const toastName = document.createElement("strong");
-  const toastMessage = document.createElement("p");
-  toastName.textContent = name;
-  toastMessage.textContent = message;
-  wishToast.append(toastName, toastMessage);
-  wishToast.classList.add("show");
-  window.clearTimeout(showWishToast.timer);
-  showWishToast.timer = window.setTimeout(() => wishToast.classList.remove("show"), 4200);
+function renderWishes(items) {
+  const list = items.length ? items : starterWishes;
+  wishList.innerHTML = list.map((item) => `
+    <article class="wish-item">
+      <strong>${escapeHtml(item.name)}</strong>
+      <p>${escapeHtml(item.message)}</p>
+    </article>
+  `).join("");
 }
 
-function renderWish({ name, message }) {
-  const item = document.createElement("article");
-  item.className = "wish-item";
-  const cleanName = document.createElement("strong");
-  const cleanMessage = document.createElement("p");
-  cleanName.textContent = name;
-  cleanMessage.textContent = message;
-  item.append(cleanName, cleanMessage);
-  wishList.prepend(item);
+function spawnParticles() {
+  const petalField = document.querySelector(".petal-field");
+  const snowField = document.querySelector(".snow-field");
+  for (let i = 0; i < 14; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.animationDuration = `${8 + Math.random() * 7}s`;
+    petal.style.animationDelay = `${Math.random() * 6}s`;
+    petal.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
+    petalField.appendChild(petal);
+  }
+  for (let i = 0; i < 18; i++) {
+    const snow = document.createElement("span");
+    snow.className = "snow";
+    snow.style.left = `${Math.random() * 100}%`;
+    snow.style.animationDuration = `${9 + Math.random() * 8}s`;
+    snow.style.animationDelay = `${Math.random() * 7}s`;
+    snow.style.setProperty("--drift", `${(Math.random() - 0.5) * 90}px`);
+    snowField.appendChild(snow);
+  }
 }
 
-function handleWish(event) {
-  event.preventDefault();
-  const name = document.getElementById("guestName").value.trim();
-  const message = document.getElementById("guestWish").value.trim();
-  if (!name || !message) return;
-  const nextWish = { name, message };
-  renderWish(nextWish);
-  showWishToast(nextWish);
-  const newWishRef = push(wishesRef);
-  set(newWishRef, { name, message, createdAt: serverTimestamp() });
-  wishForm.reset();
-  if (personalGuestName) guestNameInput.value = personalGuestName;
-}
+envelope.addEventListener("click", startOpeningSequence);
+openEnvelope.addEventListener("click", startOpeningSequence);
+openInvitation?.addEventListener("click", () => {
+  document.getElementById("couple")?.scrollIntoView({ behavior: "smooth" });
+});
 
-// Copy rekening BCA
-document.getElementById("copyBca").addEventListener("click", async () => {
-  const btn = document.getElementById("copyBca");
-  const number = document.getElementById("bcaNumber").textContent;
-  try {
-    await navigator.clipboard.writeText(number);
-    btn.textContent = "✅";
-    btn.classList.add("copied");
-    setTimeout(() => { btn.textContent = "📋"; btn.classList.remove("copied"); }, 2200);
-  } catch {
-    btn.textContent = "✅";
-    setTimeout(() => { btn.textContent = "📋"; }, 2200);
+musicToggle.addEventListener("click", () => {
+  if (music.paused) {
+    playMusic();
+  } else {
+    music.pause();
+    musicState.textContent = "Dijeda";
   }
 });
 
-openEnvelope.addEventListener("click", enterInvitation);
-envelope.addEventListener("click", enterInvitation);
-document.getElementById("openInvitation").addEventListener("click", scrollToCouple);
-musicToggle.addEventListener("click", toggleMusic);
-wishForm.addEventListener("submit", handleWish);
-music.addEventListener("loadedmetadata", setMusicTitle);
-applyPersonalGuestName();
-
-const latestWishes = query(wishesRef, limitToLast(30));
-onValue(latestWishes, (snapshot) => {
-  wishList.replaceChildren();
-  const wishes = [];
-  snapshot.forEach((childSnapshot) => { wishes.push(childSnapshot.val()); });
-  (wishes.length ? wishes.reverse() : starterWishes).forEach(renderWish);
+copyBca?.addEventListener("click", async () => {
+  const text = bcaNumber?.textContent?.trim() || "";
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    copyBca.classList.add("copied");
+    copyBca.textContent = "✓";
+    showToast("Berhasil Disalin", `Nomor rekening BCA ${text} telah disalin.`);
+    setTimeout(() => {
+      copyBca.classList.remove("copied");
+      copyBca.textContent = "📋";
+    }, 2000);
+  } catch {
+    showToast("Salin Manual", `Nomor rekening: ${text}`);
+  }
 });
 
-buildAtmosphere();
-setMusicTitle();
+wishForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = guestNameInput.value.trim();
+  const message = guestWishInput.value.trim();
+  if (!name || !message) return;
+  try {
+    const newWishRef = push(wishesRef);
+    await set(newWishRef, { name, message, createdAt: serverTimestamp() });
+    guestWishInput.value = "";
+    showToast("Terima Kasih", "Ucapan & doa Anda sudah terkirim.");
+  } catch {
+    showToast("Gagal Mengirim", "Coba beberapa saat lagi.");
+  }
+});
+
+onValue(query(wishesRef, limitToLast(30)), (snapshot) => {
+  const entries = [];
+  snapshot.forEach((child) => {
+    const val = child.val();
+    if (val?.name && val?.message) {
+      entries.push({ name: val.name, message: val.message });
+    }
+  });
+  renderWishes(entries.reverse());
+});
+
+applyPersonalGuestName();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+spawnParticles();
     </script>
   </body>
 </html>
